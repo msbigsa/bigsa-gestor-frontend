@@ -112,6 +112,9 @@
           <div class="col-span-12 flex flex-col sm:flex-row gap-2 sm:gap-8">
             <mat-checkbox formControlName="modificaFecNacSexo">Modifica fechas de nacimiento y sexo</mat-checkbox>
             <mat-checkbox formControlName="modificaDireccion">Modifica dirección</mat-checkbox>
+            @if (mostrarLeasing()) {
+              <mat-checkbox formControlName="esLeasing" data-tour="carga-leasing">¿Es Leasing?</mat-checkbox>
+            }
           </div>
 
           <!-- Nuevo organizador / cobrador (cargas 1 y 3) -->

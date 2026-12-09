@@ -251,6 +251,7 @@ export class DetalleLoteCargaMasivaComponent implements OnInit {
   // Endoso solo si alguna fila de la pagina lo trae.
   readonly displayedColumns = computed(() => [
     'fila',
+    ...(this.config().muestraGrupo ? ['grupo'] : []),
     'poliza',
     'propuesta',
     'item',
@@ -324,6 +325,10 @@ export class DetalleLoteCargaMasivaComponent implements OnInit {
     }
 
     generales.push({ etiqueta: 'Modifica dirección', valor: siNo(lote.modificaDireccion) });
+
+    if (lote.esLeasing || (tipo?.permiteLeasing && !lote.multiplesCompanias)) {
+      generales.push({ etiqueta: '¿Es Leasing?', valor: siNo(lote.esLeasing) });
+    }
 
     const pago: ParametroLote[] = [];
     if (!lote.multiplesCompanias) {

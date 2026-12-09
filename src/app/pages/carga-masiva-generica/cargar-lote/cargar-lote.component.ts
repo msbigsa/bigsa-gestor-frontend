@@ -139,6 +139,8 @@ export class CargarLoteCargaMasivaComponent {
     fechaEmision: new FormControl<string | null>(null),
     fechaRecepcion: new FormControl<string | null>(null),
 
+    esLeasing: new FormControl(false, { nonNullable: true }),
+
     // Carga 1: reemplazan al organizador / cobrador de la poliza.
     nuevoOrganizador: new FormControl(false, { nonNullable: true }),
     nuevoCobrador: new FormControl(false, { nonNullable: true }),
@@ -199,6 +201,8 @@ export class CargarLoteCargaMasivaComponent {
   readonly mostrarPlan = computed(() => this.companiaUnica() && this.config().usaPlan);
   readonly mostrarMoneda = computed(() => this.companiaUnica() && this.config().usaMoneda);
   readonly mostrarEmision = computed(() => this.companiaUnica() && !!this.tipoSeleccionado()?.permiteDejarEmitido);
+  // En el VB6 la casilla queda fuera de la pantalla encogida de "Multiples Companias".
+  readonly mostrarLeasing = computed(() => this.companiaUnica() && !!this.tipoSeleccionado()?.permiteLeasing);
   readonly mostrarFechasEmision = computed(() =>
     this.mostrarEmision() && !!this.valores().dejaEmitido && this.valores().fechasEmisionOrigen === FechasEmisionOrigen.PANTALLA
   );
@@ -491,6 +495,7 @@ export class CargarLoteCargaMasivaComponent {
     this.form.patchValue({
       multiplesCompanias: tipo.permiteMultiplesCompanias,
       dejaEmitido: false,
+      esLeasing: false,
     });
   }
 
@@ -506,6 +511,7 @@ export class CargarLoteCargaMasivaComponent {
       companiaUnica: this.companiaUnica(),
       mostrarPlan: this.mostrarPlan(),
       mostrarMoneda: this.mostrarMoneda(),
+      mostrarLeasing: this.mostrarLeasing(),
       mostrarEmision: this.mostrarEmision(),
       mostrarNuevosIntermediarios: this.mostrarNuevosIntermediarios(),
       mostrarIntermediarios: this.mostrarIntermediarios(),
@@ -729,6 +735,10 @@ export class CargarLoteCargaMasivaComponent {
     if (this.mostrarMoneda()) {
       agregar('domiMoneCod', v.domiMoneCod);
       agregar('usaMonedaPlanilla', v.usaMonedaPlanilla);
+    }
+
+    if (this.mostrarLeasing() && v.esLeasing) {
+      agregar('esLeasing', true);
     }
 
     if (this.mostrarEmision() && v.dejaEmitido) {

@@ -9,4 +9,5 @@ export interface TipoCargaDisponible {
   // Nuevo organizador / nuevo cobrador de pantalla.
   permiteNuevosIntermediarios: boolean;
   permiteMultiplesCompanias: boolean;
+  permiteLeasing: boolean;
 }

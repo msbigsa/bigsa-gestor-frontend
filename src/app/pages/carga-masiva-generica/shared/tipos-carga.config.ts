@@ -21,6 +21,8 @@ export interface ConfigTipoCarga {
   pagaDocumentoExistente: boolean;
   // Con mas de una poliza emitida por numero, se elige en el detalle del lote antes de ejecutar.
   eligePolizas: boolean;
+  // El listado de filas muestra el grupo (filas que crean un mismo documento).
+  muestraGrupo: boolean;
   // Que es la "Propuesta" del listado de filas.
   ayudaPropuesta: string;
   // Ayuda sobre la planilla esperada.
@@ -38,6 +40,7 @@ const CONFIG_POR_DEFECTO: ConfigTipoCarga = {
   intermediariosPantalla: false,
   pagaDocumentoExistente: false,
   eligePolizas: false,
+  muestraGrupo: false,
   ayudaPropuesta: 'Propuesta BIGSA asociada a la fila',
   ayudaPlanilla: '',
 };
@@ -94,6 +97,18 @@ const CONFIG_TIPOS_CARGA: Partial<Record<TipoCarga, ConfigTipoCarga>> = {
       + 'columna A (compañía + número, con o sin dígito). La planilla se lee hasta la primera fila con la columna A '
       + 'vacía. Siempre se usan las columnas de no vehículos. Con «usar planilla», la forma de pago se toma de las '
       + 'columnas BY a CE.',
+  },
+  [TipoCarga.ENDOSO_AUMENTO_VARIOS_ITEMS]: {
+    ...CONFIG_POR_DEFECTO,
+    // Sin ramo no se encuentra ninguna poliza; con "Multiples Companias" es de cada fila.
+    ramoObligatorio: true,
+    ayudaPlan: 'Sin plan, el endoso usa las coberturas de la póliza.',
+    usaMoneda: false,
+    muestraGrupo: true,
+    ayudaPropuesta: 'Propuesta BIGSA del endoso creado (existe después de ejecutar)',
+    ayudaPlanilla: 'Una fila por ítem. Las filas seguidas con la misma póliza (número y dígito de la columna A) y el '
+      + 'mismo valor en la columna B forman un grupo: cada grupo crea un endoso de aumento con sus ítems. La planilla '
+      + 'se lee hasta la primera fila con la columna A vacía. ' + LAYOUT,
   },
 };
 

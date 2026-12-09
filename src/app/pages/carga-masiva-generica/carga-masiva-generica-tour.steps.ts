@@ -7,6 +7,7 @@ export interface PantallaCargaTour {
   companiaUnica: boolean;
   mostrarPlan: boolean;
   mostrarMoneda: boolean;
+  mostrarLeasing: boolean;
   mostrarEmision: boolean;
   mostrarNuevosIntermediarios: boolean;
   mostrarIntermediarios: boolean;
@@ -64,6 +65,15 @@ export function buildCargarLoteTourSteps(pantalla: PantallaCargaTour): StepOptio
         title: 'Moneda',
         text: 'Elija la moneda o marque que se use la indicada en cada fila de la planilla. Elegir una desmarca la otra.',
         attachTo: { element: '[data-tour="carga-moneda"]', on: 'bottom' },
+      });
+    }
+
+    if (pantalla.mostrarLeasing) {
+      pasos.push({
+        id: 'carga-leasing',
+        title: '¿Es Leasing?',
+        text: 'Márquela si las pólizas son de leasing: un término de vigencia posterior al de la póliza la prorroga hasta esa fecha.',
+        attachTo: { element: '[data-tour="carga-leasing"]', on: 'bottom' },
       });
     }
 

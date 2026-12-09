@@ -35,6 +35,7 @@ export interface LoteCargaResponse {
   fechasEmisionOrigen?: FechasEmisionOrigen;
   fechaEmision?: string;
   fechaRecepcion?: string;
+  esLeasing: boolean;
   nuevoOrganizador: boolean;
   codOrganizador?: number;
   porComOrganizador?: number;

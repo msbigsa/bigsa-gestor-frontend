@@ -5,7 +5,7 @@ import { EstadoPagoExistente } from './EstadoPagoExistente';
 export interface LoteCargaDetalleResponse {
   detalleId: number;
   nroFila: number;
-  // Interno de la ejecucion; no se muestra.
+  // Filas que crean un mismo documento.
   grupo?: number;
   // Como vino en la planilla.
   poliza?: string;
